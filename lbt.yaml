@@ -1,0 +1,14 @@
+name: dotty
+targets:
+  - {os: linux, arch: amd64}
+modules:
+  - name: gobuild
+    config:
+      ldflags: -s -w
+      commands:
+        - {name: dotty, path: cmd/dotty}
+      cgoOff: true
+  - name: output
+    config:
+      module: gobuild
+      outDir: bin
